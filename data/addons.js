@@ -88,7 +88,7 @@ window.ZAC_ADDONS = [
   },
   {
     id: "gearmanager",
-    icon: "assets/icons/gearmanager.png",   // (built from Readycheck: its icon)
+    icon: "assets/icons/gearmanager.png",   // (the game's plate chest: its icon in the game)
     name: "Zac's Gear Manager",
     repo: "ZacGearManager",
     curse: "",
@@ -106,7 +106,7 @@ window.ZAC_ADDONS = [
   },
   {
     id: "consumablebars",
-    icon: "assets/icons/consumablebars.png",   // (built from ZacUI: its icon)
+    icon: "assets/icons/consumablebars.png",   // (the game's flask: its icon in the game)
     name: "Zac's Consumable Bars",
     repo: "ZacConsumableBars",
     curse: "",
@@ -124,7 +124,7 @@ window.ZAC_ADDONS = [
     icon: "assets/icons/summonassist.png",
     name: "SummonAssist",
     repo: "SummonAssist",
-    curse: "",
+    curse: "https://www.curseforge.com/wow/addons/summonassist",
     code: "SA",
     games: ["era", "tbc"],
     line: "Warlock summoning made orderly: anyone who types 123 goes on a queue, warlocks get a click-to-summon list, and your roster of warlocks, clickers and mains is invited and sorted into groups for you.",
@@ -138,7 +138,7 @@ window.ZAC_ADDONS = [
   },
   {
     id: "snowballer",
-    icon: "assets/icons/snowballer.png",   // (it ships without one: a plain snowball)
+    icon: "assets/icons/snowballer.png",   // (the game's Snowball: its icon in the game)
     name: "Snowballer",
     repo: "Snowballer",
     curse: "",
