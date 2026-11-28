@@ -2,7 +2,7 @@
    No build step and no libraries: this file, config.js and the two data files are the site.
 
    Where things come from
-     data/addons.js      the four addons and the two programs (names, links, commands)
+     data/addons.js      the addons and the two programs (names, links, commands)
      data/changelog.js   the version history as of the day it was built
      GitHub              releases newer than that, and known problems (read in the visitor's browser)
      config.js           where reports are sent
@@ -227,7 +227,7 @@
     }, function () { LIVE[a.id].state = "away"; });
   }
 
-  // Known problems: open issues in the four repositories that Zac wrote himself, or that carry the label "known".
+  // Known problems: open issues in the addons' repositories that Zac wrote himself, or that carry the label "known".
   function loadKnown() {
     var repos = {}; ADDONS.forEach(function (a) { repos[(USER + "/" + a.repo).toLowerCase()] = a.id; });
     function trim(j) {

@@ -42,6 +42,9 @@ const ADDONS = [
   { id: "readycheck", name: "Readycheck", repo: "Readycheck", toc: "Readycheck/Readycheck.toc", curse: "https://www.curseforge.com/wow/addons/readycheck" },
   { id: "defaultframes", name: "DefaultFrames", repo: "OldRaidFrames", toc: "OldRaidFrames.toc", curse: "https://www.curseforge.com/wow/addons/defaultframes" },
   { id: "stacked", name: "Stacked Raid Groups", repo: "StackedRaidGroups", toc: "StackedRaidGroups.toc", curse: "https://www.curseforge.com/wow/addons/stacked-raid-groups" },
+  { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc" },
+  { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc" },
+  { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc" },
   { id: "wowtiler", name: "WowTiler", repo: "WowTiler", kind: "app" },
   { id: "multilauncher", name: "MultiLauncher", repo: "MultiLauncher", kind: "app", feed: "repo" },
 ];

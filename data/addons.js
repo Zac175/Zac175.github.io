@@ -1,4 +1,4 @@
-// What this site covers: the four addons, WowTiler and MultiLauncher. One entry each; the
+// What this site covers: the addons, WowTiler and MultiLauncher. One entry each; the
 // pages are built from this list, so adding one here adds it everywhere.
 //   repo        its GitHub repository (releases and known problems are read from it)
 //   curse       its CurseForge page
@@ -84,6 +84,56 @@ window.ZAC_ADDONS = [
       ["/srg status", "What the addon is doing right now, and its version. Paste this into a report."],
       ["/srg guard", "What the combat guard does, and how to switch it off."],
       ["/srg report", "A link to the report form on this site, with your version and game filled in. /srg suggest does the same for an idea."],
+    ],
+  },
+  {
+    id: "gearmanager",
+    icon: "assets/icons/gearmanager.png",   // (built from Readycheck: its icon)
+    name: "Zac's Gear Manager",
+    repo: "ZacGearManager",
+    curse: "",
+    code: "GM",
+    games: ["era", "tbc", "forever"],
+    line: "Readycheck's gear manager by itself: gear sets on buttons you can dock, automatic sets, trinket auto-swap, hotswap macros and a repair reminder. It sleeps while Readycheck is on, and your sets carry over.",
+    version: "The addon list in game shows it. Its chat line at login reads Gear Manager and the version.",
+    commands: [
+      ["/zgm", "Open the gear manager. /gearmanager does the same."],
+      ["/zgm gearset <name>", "Equip a saved gear set. Works in macros."],
+      ["/zgm equip(Item,slot)", "Equip one item to a slot; it waits for the fight to end if you are in combat."],
+      ["/zgm move", "Unlock the buttons so you can drag them. /zgm lock locks them again."],
+      ["/zgm report", "A link to the report form on this site, with your version and game filled in. /zgm suggest does the same for an idea."],
+    ],
+  },
+  {
+    id: "consumablebars",
+    icon: "assets/icons/consumablebars.png",   // (built from ZacUI: its icon)
+    name: "Zac's Consumable Bars",
+    repo: "ZacConsumableBars",
+    curse: "",
+    code: "CB",
+    games: ["era", "tbc", "forever"],
+    line: "ZacUI's consumable, potion and weapon bars by themselves: one click each, with counts, cooldowns and a warning when a buff is about to run out. They sleep while ZacUI is on, and your bars carry over.",
+    version: "Type /zcb. The version is under the name at the top left of the window.",
+    commands: [
+      ["/zcb", "Open the settings. /consumablebars does the same."],
+      ["/zcb move", "Edit Mode: drag the bars where you want them."],
+    ],
+  },
+  {
+    id: "summonassist",
+    icon: "assets/icons/summonassist.png",
+    name: "SummonAssist",
+    repo: "SummonAssist",
+    curse: "",
+    code: "SA",
+    games: ["era", "tbc"],
+    line: "Warlock summoning made orderly: anyone who types 123 goes on a queue, warlocks get a click-to-summon list, and your roster of warlocks, clickers and mains is invited and sorted into groups for you.",
+    version: "Type /sa. The title bar of the window reads SummonAssist and the version.",
+    commands: [
+      ["/sa", "Open the window. /summonassist and /ss do the same."],
+      ["/sa inv", "Invite everyone you saved, skipping people already in the group."],
+      ["/sa reset", "Put the window back in the middle of the screen."],
+      ["/sa help", "Every command it has."],
     ],
   },
   {
