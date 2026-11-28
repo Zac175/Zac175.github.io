@@ -137,6 +137,23 @@ window.ZAC_ADDONS = [
     ],
   },
   {
+    id: "snowballer",
+    icon: "assets/icons/snowballer.png",   // (it ships without one: a plain snowball)
+    name: "Snowballer",
+    repo: "Snowballer",
+    curse: "",
+    code: "SNOW",
+    games: ["era"],
+    line: "A Snowball button that only throws while you are in the air. Spam-click it during Maexxna's Web Wrap and you drop instead of flying to the wall.",
+    version: "The addon list in game shows it next to the name.",
+    commands: [
+      ["/snowballer", "Open the settings. /snow does the same."],
+      ["/snow move", "Drag the icon; /snow move again locks it."],
+      ["/snow button BUTTON4", "A mouse button that throws only in the air. /snow button off removes it."],
+      ["/snow targets Maexxna", "Show the button only while that mob is your target. /snow targets off shows it always."],
+    ],
+  },
+  {
     id: "wowtiler",
     icon: "assets/icons/wowtiler.png",
     kind: "app",

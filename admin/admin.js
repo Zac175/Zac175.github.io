@@ -200,7 +200,7 @@
       else fill($("in-detail"), list.length ? el("p", { class: "hint", text: "Pick one on the left." }) : null);
     }).catch(function (e) { errorBox($("in-list"), e); });
   }
-  var REPOS = [["zacui", "ZacUI"], ["readycheck", "Readycheck"], ["defaultframes", "DefaultFrames"], ["stacked", "Stacked Raid Groups"], ["gearmanager", "Zac's Gear Manager"], ["consumablebars", "Zac's Consumable Bars"], ["summonassist", "SummonAssist"], ["wowtiler", "WowTiler"], ["multilauncher", "MultiLauncher"]];
+  var REPOS = [["zacui", "ZacUI"], ["readycheck", "Readycheck"], ["defaultframes", "DefaultFrames"], ["stacked", "Stacked Raid Groups"], ["gearmanager", "Zac's Gear Manager"], ["consumablebars", "Zac's Consumable Bars"], ["summonassist", "SummonAssist"], ["snowballer", "Snowballer"], ["wowtiler", "WowTiler"], ["multilauncher", "MultiLauncher"]];
   function openReport(id) {
     inbox.pick = id;
     Array.prototype.forEach.call($("in-list").children, function (li) { li.classList.toggle("on", li.getAttribute("data-id") === id); });

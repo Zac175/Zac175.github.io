@@ -45,6 +45,7 @@ const ADDONS = [
   { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc" },
   { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc" },
   { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc" },
+  { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc" },
   { id: "wowtiler", name: "WowTiler", repo: "WowTiler", kind: "app" },
   { id: "multilauncher", name: "MultiLauncher", repo: "MultiLauncher", kind: "app", feed: "repo" },
 ];
