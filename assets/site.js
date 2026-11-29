@@ -1016,7 +1016,7 @@
       if (j && j.ok && j.discord) { RELAY = "/api/report"; canSend = true; if (form) sendMode(); $("lede-discord").hidden = false; }
     }).catch(function () { /* the old way stays */ });
     if (ON_SITE) fetch("/api/downloads").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j && j.ok && j.addons) { DL = j.addons; drawRoster(); }
+      if (j && j.ok && j.v >= 2 && j.addons) { DL = j.addons; drawRoster(); }   // (v 1 counted release.json too)
     }).catch(function () { /* no numbers then */ });
 
     // The ready check: each addon ticks when GitHub has answered for it, one after the other.

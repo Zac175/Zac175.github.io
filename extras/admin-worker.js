@@ -334,6 +334,9 @@ function fromb64(s) { return new TextDecoder().decode(unb64(String(s || "").repl
 // What the site shows beside each addon: GitHub's count of every release file, plus CurseForge's own
 // total (asked through cfwidget.com, which answers without a key). Kept for an hour. A source that
 // does not answer leaves the last number it gave in place.
+// release.json is not counted: the packager adds it to every release for addon updaters, which
+// fetch it over and over to see whether there is a new version. Nobody gets the addon that way.
+const DL_KEY = "downloads2";
 const DL_AGE = 3600 * 1000;
 async function downloadTotals(env, old) {
   const out = { at: now(), addons: {} };
@@ -345,7 +348,7 @@ async function downloadTotals(env, old) {
       for (let page = 1; page <= 3 && good; page++) {
         const rel = await gh(env, `/repos/${OWNER}/${a.repo}/releases?per_page=100&page=${page}`);
         if (!rel.ok || !Array.isArray(rel.data)) { good = false; break; }
-        sum += rel.data.reduce((n, r) => n + (r.assets || []).reduce((m, x) => m + (x.download_count || 0), 0), 0);
+        sum += rel.data.reduce((n, r) => n + (r.assets || []).reduce((m, x) => m + (/\.json$/i.test(x.name || "") ? 0 : (x.download_count || 0)), 0), 0);
         if (rel.data.length < 100) break;
       }
       if (good) row.github = sum;
@@ -364,13 +367,13 @@ async function downloadTotals(env, old) {
 }
 async function downloads(env, ctx) {
   let have = null;
-  if (env.FILES) { try { have = await env.FILES.get("downloads", "json"); } catch (e) { have = null; } }
+  if (env.FILES) { try { have = await env.FILES.get(DL_KEY, "json"); } catch (e) { have = null; } }
   if (!have || !have.addons || now() - have.at > DL_AGE) {
-    const fresh = downloadTotals(env, have).then(async (j) => { if (env.FILES) await env.FILES.put("downloads", JSON.stringify(j)); return j; });
+    const fresh = downloadTotals(env, have).then(async (j) => { if (env.FILES) await env.FILES.put(DL_KEY, JSON.stringify(j)); return j; });
     if (have && have.addons) ctx.waitUntil(fresh.catch(() => {}));
     else have = await fresh;
   }
-  return json({ ok: true, at: have.at, addons: have.addons }, 200, { "Cache-Control": "public, max-age=600" });
+  return json({ ok: true, v: 2, at: have.at, addons: have.addons }, 200, { "Cache-Control": "public, max-age=600" });
 }
 
 async function releases(env) {
