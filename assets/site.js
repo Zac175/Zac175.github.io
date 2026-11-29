@@ -11,6 +11,8 @@
   "use strict";
 
   var CFG = window.SITE_CONFIG || {};
+  // Zac's own Discord profile (his user id; a Discord name alone cannot be linked to)
+  var DISCORD_PROFILE = CFG.discordProfile || "https://discord.com/users/90645795841249280";
   var ADDONS = window.ZAC_ADDONS || [];
   var SNAP = window.ZAC_CHANGELOG || { addons: {}, generated: "" };
   var USER = CFG.githubUser || "Zac175";
@@ -910,7 +912,7 @@
       }, []))]);
     }));
     var reach = [];
-    if (CFG.discordName) reach.push(CFG.discordInvite ? el("a", { href: CFG.discordInvite, target: "_blank", rel: "noopener", text: "Join the Discord" }) : el("span", null, ["I am ", el("strong", { text: CFG.discordName }), " on Discord"]));
+    if (CFG.discordName) reach.push(CFG.discordInvite ? el("a", { href: CFG.discordInvite, target: "_blank", rel: "noopener", text: "Join the Discord" }) : el("span", null, ["I am ", el("a", { href: DISCORD_PROFILE, target: "_blank", rel: "noopener" }, el("strong", { text: CFG.discordName })), " on Discord"]));
     if (CFG.twitch) reach.push(el("a", { href: CFG.twitch, target: "_blank", rel: "noopener", text: "live on Twitch" }));
     var kids = [];
     reach.forEach(function (n, i) { if (i) kids.push(i === reach.length - 1 ? " and " : ", "); kids.push(n); });
@@ -928,8 +930,15 @@
                          : el("a", { href: "https://github.com/" + USER + "/" + a.repo, target: "_blank", rel: "noopener", text: a.name + " on GitHub" }));
     });
     if (CFG.twitch) links.push(el("a", { href: CFG.twitch, target: "_blank", rel: "noopener", text: "Twitch" }));
-    if (CFG.discordInvite) links.push(el("a", { href: CFG.discordInvite, target: "_blank", rel: "noopener", text: "Discord" }));
+    links.push(el("a", { href: CFG.discordInvite || DISCORD_PROFILE, target: "_blank", rel: "noopener", text: "Discord" }));
     fill($("foot-links"), links);
+    // the two picture links in the top bar
+    var dc = $("top-discord"), tw = $("top-twitch");
+    if (dc) {
+      dc.href = DISCORD_PROFILE;
+      if (CFG.discordName) { dc.title = CFG.discordName + " on Discord"; dc.setAttribute("aria-label", dc.title); }
+    }
+    if (tw && CFG.twitch) { tw.href = CFG.twitch; tw.hidden = false; }
   }
 
   // ------------------------------------------------------------------ pages

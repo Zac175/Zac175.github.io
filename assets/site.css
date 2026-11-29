@@ -104,6 +104,13 @@ mark { background: rgba(217, 166, 64, 0.30); color: inherit; border-radius: 2px;
 .nav a:hover { color: var(--gold); }
 .nav a[aria-current="page"] { color: var(--ready); border-bottom-color: var(--ready); }
 .top-report[aria-current="page"] { background: transparent; color: var(--ready); }
+/* where to find Zac: two small picture links beside the report button */
+.top-social { display: flex; align-items: center; gap: 0.4rem; }
+.soc { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; color: var(--bone-dim); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; transition: border-color 0.12s, color 0.12s; }
+.soc[hidden] { display: none; }
+.soc:hover, .soc:focus-visible { color: var(--bone); border-color: var(--gold); }
+.soc-discord:hover, .soc-discord:focus-visible { color: #98a2ff; }   /* each service's own colour, lightened for the dark ground */
+.soc-twitch:hover, .soc-twitch:focus-visible { color: #bf94ff; }
 
 /* ---------- home: the statement and the ready check ---------- */
 .hero { padding-block: clamp(2.25rem, 6vw, 4.5rem) 2rem; }
@@ -561,3 +568,18 @@ img.done-tick { width: 3rem; height: 3rem; display: block; }
 /* a notice set from the admin panel (data/site.json) */
 .site-notice { margin-top: 1rem; }
 .site-notice a { color: var(--gold); }
+
+/* ---------- top bar, narrower windows: room for the two picture links ----------
+   Up to 60rem they lose their boxes and the gaps tighten, so the bar is one row
+   down to the same width as before. On a small phone the button says "Report". */
+@media (max-width: 60rem) {
+  .top-in { column-gap: 0.65rem; }
+  .nav { column-gap: 0.8rem; }
+  .top-social { gap: 0.25rem; }
+  .soc, .soc:hover, .soc:focus-visible { width: 1.75rem; border-color: transparent; background: transparent; }
+}
+@media (max-width: 27rem) {
+  .top-in { column-gap: 0.5rem; }
+  .top-report .rp-more { display: none; }
+}
+@media (max-width: 21rem) { .brand .mark { display: none; } }   /* the narrowest phones: the Z gives way */
