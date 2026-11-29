@@ -154,6 +154,21 @@ window.ZAC_ADDONS = [
     ],
   },
   {
+    id: "crosshair",
+    icon: "assets/icons/crosshair.png",   // (the game's Hunter's Mark: its icon in the game)
+    name: "Zac's Crosshair",
+    repo: "ZacCrosshair",
+    curse: "",
+    code: "XH",
+    games: ["era", "tbc", "forever"],
+    line: "ZacUI's crosshair by itself: lines from the screen edges in to your target's nameplate, a frame around it, colours by melee range and a warning when you stand in front. It sleeps while ZacUI is on, and your crosshair carries over.",
+    version: "Type /zch. The version is under the name at the top left of the window.",
+    commands: [
+      ["/zch", "Open the settings. /crosshair does the same."],
+      ["/zch toggle", "Switch the crosshair on or off. /zch on and /zch off do just that."],
+    ],
+  },
+  {
     id: "wowtiler",
     icon: "assets/icons/wowtiler.png",
     kind: "app",
