@@ -8,6 +8,8 @@
 //   /api/hit         counts a page view or a download click. No cookies; the
 //                    visitor's address is never stored (only a salted one-way
 //                    fingerprint, kept for one day, to count unique visitors).
+//   /api/downloads   download totals per addon (GitHub release files + CurseForge),
+//                    kept for an hour.
 //   /admin/api/...   everything the admin panel (zacaddons.com/admin/) does.
 //
 // Sign-in: a password plus a six-digit code from an authenticator app. The
@@ -38,14 +40,14 @@ const PBKDF2_ITER = 100000;
 
 // the addons, for the release helper and download counts
 const ADDONS = [
-  { id: "zacui", name: "ZacUI", repo: "ZacUI", toc: "Zacui/Zacui.toc", curse: "https://www.curseforge.com/wow/addons/zacui" },
-  { id: "readycheck", name: "Readycheck", repo: "Readycheck", toc: "Readycheck/Readycheck.toc", curse: "https://www.curseforge.com/wow/addons/ready-check" },
-  { id: "defaultframes", name: "DefaultFrames", repo: "OldRaidFrames", toc: "OldRaidFrames.toc", curse: "https://www.curseforge.com/wow/addons/defaultframes" },
-  { id: "stacked", name: "Stacked Raid Groups", repo: "StackedRaidGroups", toc: "StackedRaidGroups.toc", curse: "https://www.curseforge.com/wow/addons/stacked-raid-groups" },
-  { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc", curse: "https://www.curseforge.com/wow/addons/zacs-gear-manager" },
-  { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc", curse: "https://www.curseforge.com/wow/addons/zacs-consumable-bars" },
-  { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc", curse: "https://www.curseforge.com/wow/addons/summonassist" },
-  { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc", curse: "https://www.curseforge.com/wow/addons/snowballer" },
+  { id: "zacui", name: "ZacUI", repo: "ZacUI", toc: "Zacui/Zacui.toc", curse: "https://www.curseforge.com/wow/addons/zacui", cf: 1788762 },
+  { id: "readycheck", name: "Readycheck", repo: "Readycheck", toc: "Readycheck/Readycheck.toc", curse: "https://www.curseforge.com/wow/addons/ready-check", cf: 1359976 },
+  { id: "defaultframes", name: "DefaultFrames", repo: "OldRaidFrames", toc: "OldRaidFrames.toc", curse: "https://www.curseforge.com/wow/addons/defaultframes", cf: 1647769 },
+  { id: "stacked", name: "Stacked Raid Groups", repo: "StackedRaidGroups", toc: "StackedRaidGroups.toc", curse: "https://www.curseforge.com/wow/addons/stacked-raid-groups", cf: 1620082 },
+  { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc", curse: "https://www.curseforge.com/wow/addons/zacs-gear-manager", cf: 1838375 },
+  { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc", curse: "https://www.curseforge.com/wow/addons/zacs-consumable-bars", cf: 1838377 },
+  { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc", curse: "https://www.curseforge.com/wow/addons/summonassist", cf: 1627187 },
+  { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc", curse: "https://www.curseforge.com/wow/addons/snowballer", cf: 1838382 },
   { id: "wowtiler", name: "WowTiler", repo: "WowTiler", kind: "app" },
   { id: "multilauncher", name: "MultiLauncher", repo: "MultiLauncher", kind: "app", feed: "repo" },
 ];
@@ -326,6 +328,49 @@ async function raw(env, path) {
 }
 function utf8b64(s) { return b64(enc.encode(s)); }
 function fromb64(s) { return new TextDecoder().decode(unb64(String(s || "").replace(/\s/g, ""))); }
+
+// ------------------------------------------------------------------ public: download totals
+// What the site shows beside each addon: GitHub's count of every release file, plus CurseForge's own
+// total (asked through cfwidget.com, which answers without a key). Kept for an hour. A source that
+// does not answer leaves the last number it gave in place.
+const DL_AGE = 3600 * 1000;
+async function downloadTotals(env, old) {
+  const out = { at: now(), addons: {} };
+  await Promise.all(ADDONS.map(async (a) => {
+    const was = (old && old.addons && old.addons[a.id]) || {};
+    const row = { github: was.github == null ? null : was.github, curse: was.curse == null ? null : was.curse };
+    if (a.feed !== "repo") {
+      let sum = 0, good = true;
+      for (let page = 1; page <= 3 && good; page++) {
+        const rel = await gh(env, `/repos/${OWNER}/${a.repo}/releases?per_page=100&page=${page}`);
+        if (!rel.ok || !Array.isArray(rel.data)) { good = false; break; }
+        sum += rel.data.reduce((n, r) => n + (r.assets || []).reduce((m, x) => m + (x.download_count || 0), 0), 0);
+        if (rel.data.length < 100) break;
+      }
+      if (good) row.github = sum;
+    }
+    if (a.cf) {
+      try {
+        const r = await fetch((env.CF_WIDGET || "https://api.cfwidget.com") + "/" + a.cf, { headers: { "User-Agent": "zacaddons-admin" } });
+        const j = r.ok ? await r.json() : null;
+        const n = j && j.downloads ? Number(j.downloads.total) : NaN;
+        if (isFinite(n) && n >= 0) row.curse = n;
+      } catch (e) { /* the last number stays */ }
+    }
+    out.addons[a.id] = row;
+  }));
+  return out;
+}
+async function downloads(env, ctx) {
+  let have = null;
+  if (env.FILES) { try { have = await env.FILES.get("downloads", "json"); } catch (e) { have = null; } }
+  if (!have || !have.addons || now() - have.at > DL_AGE) {
+    const fresh = downloadTotals(env, have).then(async (j) => { if (env.FILES) await env.FILES.put("downloads", JSON.stringify(j)); return j; });
+    if (have && have.addons) ctx.waitUntil(fresh.catch(() => {}));
+    else have = await fresh;
+  }
+  return json({ ok: true, at: have.at, addons: have.addons }, 200, { "Cache-Control": "public, max-age=600" });
+}
 
 async function releases(env) {
   const out = [];
@@ -633,6 +678,7 @@ export default {
       if (url.pathname === "/api/report" && req.method === "POST") return await report(req, env, ctx);
       if (url.pathname === "/api/hit" && req.method === "POST") return await hit(req, env);
       if (url.pathname === "/api/health") return json({ ok: true, discord: !!env.DISCORD_WEBHOOK });
+      if (url.pathname === "/api/downloads" && req.method === "GET") return await downloads(env, ctx);
       if (url.pathname.startsWith("/admin/api/")) return await admin(req, env, ctx, url.pathname.slice("/admin/api/".length));
       return fail(404, "Nothing here.");
     } catch (e) {

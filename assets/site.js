@@ -321,8 +321,22 @@
     var v = newest(a.id).v, live = LIVE[a.id];
     return live.exe[v] || live.zip[v] || "https://github.com/" + USER + "/" + a.repo + "/releases/latest";
   }
+  // DL[id] = { github, curse }: download totals from the site's own server (GitHub's count of every
+  // release file, plus CurseForge's total). Empty until it answers: a row shows no number then.
+  var DL = {};
+  function downloadsOf(a) {
+    var d = DL[a.id];
+    if (!d || (d.github == null && d.curse == null)) return null;
+    if (a.curse && d.curse == null) return null;   // its CurseForge number is missing: half a total would be a wrong one
+    var sum = (d.github || 0) + (d.curse || 0), parts = [];
+    if (!sum) return null;
+    function num(x) { return Number(x).toLocaleString("en-US"); }
+    if (d.curse != null) parts.push("CurseForge " + num(d.curse));
+    if (d.github != null) parts.push("GitHub " + num(d.github));
+    return { text: num(sum) + (sum === 1 ? " download" : " downloads"), title: parts.join(" + ") };
+  }
   function rosterRow(a) {
-    var v = newest(a.id), live = LIVE[a.id], fromRepo = a.feed === "repo";
+    var v = newest(a.id), live = LIVE[a.id], fromRepo = a.feed === "repo", dl = downloadsOf(a);
     var zip = live.zip[v.v] || (fromRepo ? repoZip(a) : ""), exe = live.exe[v.v] || (fromRepo ? repoExe(a) : "");
     var title = titleFor(v);
     return el("li", { class: "r-row", "data-state": live.state, "data-addon": a.id }, [
@@ -335,6 +349,7 @@
       el("div", { class: "r-ver" }, [
         el("strong", { text: v.v }),
         el("span", { text: v.d ? "released " + ago(v.d) : "" }),
+        dl ? el("span", { class: "r-dl", title: dl.title, text: dl.text }) : null,
         el("span", { class: "vh", text: live.state === "ready" ? "checked with GitHub" : live.state === "away" ? "GitHub did not answer" : "checking" })
       ]),
       el("div", { class: "r-act" }, [
@@ -1000,6 +1015,9 @@
     if (ON_SITE) fetch("/api/health", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && j.ok && j.discord) { RELAY = "/api/report"; canSend = true; if (form) sendMode(); $("lede-discord").hidden = false; }
     }).catch(function () { /* the old way stays */ });
+    if (ON_SITE) fetch("/api/downloads").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.ok && j.addons) { DL = j.addons; drawRoster(); }
+    }).catch(function () { /* no numbers then */ });
 
     // The ready check: each addon ticks when GitHub has answered for it, one after the other.
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
