@@ -39,13 +39,13 @@ const PBKDF2_ITER = 100000;
 // the addons, for the release helper and download counts
 const ADDONS = [
   { id: "zacui", name: "ZacUI", repo: "ZacUI", toc: "Zacui/Zacui.toc", curse: "https://www.curseforge.com/wow/addons/zacui" },
-  { id: "readycheck", name: "Readycheck", repo: "Readycheck", toc: "Readycheck/Readycheck.toc", curse: "https://www.curseforge.com/wow/addons/readycheck" },
+  { id: "readycheck", name: "Readycheck", repo: "Readycheck", toc: "Readycheck/Readycheck.toc", curse: "https://www.curseforge.com/wow/addons/ready-check" },
   { id: "defaultframes", name: "DefaultFrames", repo: "OldRaidFrames", toc: "OldRaidFrames.toc", curse: "https://www.curseforge.com/wow/addons/defaultframes" },
   { id: "stacked", name: "Stacked Raid Groups", repo: "StackedRaidGroups", toc: "StackedRaidGroups.toc", curse: "https://www.curseforge.com/wow/addons/stacked-raid-groups" },
-  { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc" },
-  { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc" },
-  { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc" },
-  { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc" },
+  { id: "gearmanager", name: "Zac's Gear Manager", repo: "ZacGearManager", toc: "ZacGearManager.toc", curse: "https://www.curseforge.com/wow/addons/zacs-gear-manager" },
+  { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc", curse: "https://www.curseforge.com/wow/addons/zacs-consumable-bars" },
+  { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc", curse: "https://www.curseforge.com/wow/addons/summonassist" },
+  { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc", curse: "https://www.curseforge.com/wow/addons/snowballer" },
   { id: "wowtiler", name: "WowTiler", repo: "WowTiler", kind: "app" },
   { id: "multilauncher", name: "MultiLauncher", repo: "MultiLauncher", kind: "app", feed: "repo" },
 ];
