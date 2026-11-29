@@ -48,6 +48,7 @@ const ADDONS = [
   { id: "consumablebars", name: "Zac's Consumable Bars", repo: "ZacConsumableBars", toc: "ZacConsumableBars.toc", curse: "https://www.curseforge.com/wow/addons/zacs-consumable-bars", cf: 1838377 },
   { id: "summonassist", name: "SummonAssist", repo: "SummonAssist", toc: "SummonAssist.toc", curse: "https://www.curseforge.com/wow/addons/summonassist", cf: 1627187 },
   { id: "snowballer", name: "Snowballer", repo: "Snowballer", toc: "Snowballer.toc", curse: "https://www.curseforge.com/wow/addons/snowballer", cf: 1838382 },
+  { id: "crosshair", name: "Zac's Crosshair", repo: "ZacCrosshair", toc: "ZacCrosshair.toc", curse: "https://www.curseforge.com/wow/addons/zacs-crosshair", cf: 1838974 },
   { id: "wowtiler", name: "WowTiler", repo: "WowTiler", kind: "app" },
   { id: "multilauncher", name: "MultiLauncher", repo: "MultiLauncher", kind: "app", feed: "repo" },
 ];
