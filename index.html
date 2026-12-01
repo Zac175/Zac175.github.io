@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png">
 </head>
 <body>
@@ -34,14 +34,10 @@
       <a href="#/help" data-nav="help">Help</a>
       <a href="https://zacaddons.com/readycheck-routes/" title="Readycheck Routes: turn a Warcraft Logs report into a raid route">Routes</a>
     </nav>
-    <!-- Where to find Zac. Plain chat and stream pictures, not the two companies' own logos. site.js fills the Twitch address in. -->
+    <!-- Where to find Zac: the Discord and Twitch icons Zac's addons ship (Media/Icons), tinted by the text colour. site.js fills the Twitch address in. -->
     <div class="top-social">
-      <a id="top-discord" class="soc soc-discord" href="https://discord.com/users/90645795841249280" target="_blank" rel="noopener" title="Zac12 on Discord" aria-label="Zac12 on Discord">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16A1.5 1.5 0 0 1 21.500 6v9.500A1.500 1.500 0 0 1 20 17h-7.500L8 20.500V17H4a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 4 4.500z"/><circle cx="8.300" cy="10.800" r="1.100" fill="currentColor" stroke="none"/><circle cx="12" cy="10.800" r="1.100" fill="currentColor" stroke="none"/><circle cx="15.700" cy="10.800" r="1.100" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a id="top-twitch" class="soc soc-twitch" hidden target="_blank" rel="noopener" title="Live on Twitch" aria-label="Live on Twitch">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4.500" width="19" height="12.500" rx="1.500"/><path d="M10.200 8.200l4.600 2.550-4.600 2.550z" fill="currentColor" stroke="none"/><path d="M8.500 20.500h7"/></svg>
-      </a>
+      <a id="top-discord" class="soc soc-discord" href="https://discord.com/users/90645795841249280" target="_blank" rel="noopener" title="Zac12 on Discord" aria-label="Zac12 on Discord"><span class="soc-pic soc-pic-discord" aria-hidden="true"></span></a>
+      <a id="top-twitch" class="soc soc-twitch" hidden target="_blank" rel="noopener" title="Live on Twitch" aria-label="Live on Twitch"><span class="soc-pic soc-pic-twitch" aria-hidden="true"></span></a>
     </div>
     <a class="btn btn-go top-report" href="#/report" data-nav="report"><span>Report<span class="rp-more"> a problem</span></span></a>
   </div>
@@ -332,6 +328,6 @@
 <script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="data/addons.js?v=16"></script>
 <script src="data/changelog.js?v=17"></script>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/site.js?v=16"></script>
 </body>
 </html>

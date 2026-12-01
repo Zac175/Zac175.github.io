@@ -939,23 +939,6 @@
       if (CFG.discordName) { dc.title = CFG.discordName + " on Discord"; dc.setAttribute("aria-label", dc.title); }
     }
     if (tw && CFG.twitch) { tw.href = CFG.twitch; tw.hidden = false; }
-    // Each service's own logo, when its file is in assets/icons (discord.svg,
-    // twitch.svg: the official ones from the services' brand pages, put there
-    // by Zac). Until a file is there the plain drawn picture stays.
-    officialLogo(dc, "discord");
-    officialLogo(tw, "twitch");
-  }
-  function officialLogo(link, name) {
-    if (!link) return;
-    var img = new Image();
-    img.onload = function () {
-      img.className = "soc-logo";
-      img.alt = "";
-      link.textContent = "";
-      link.appendChild(img);
-      link.classList.add("soc-official");
-    };
-    img.src = "assets/icons/" + name + ".svg";
   }
 
   // ------------------------------------------------------------------ pages

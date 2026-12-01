@@ -108,7 +108,10 @@ mark { background: rgba(217, 166, 64, 0.30); color: inherit; border-radius: 2px;
 .top-social { display: flex; align-items: center; gap: 0.4rem; }
 .soc { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; color: var(--bone-dim); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; transition: border-color 0.12s, color 0.12s; }
 .soc[hidden] { display: none; }
-.soc-logo { display: block; width: 1.25rem; height: 1.25rem; object-fit: contain; }   /* a service's own logo file, shown as it is */
+/* the icons the addons ship (white shapes): drawn through a mask, so they take the link's colour */
+.soc-pic { display: block; width: 1.3rem; height: 1.3rem; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.soc-pic-discord { -webkit-mask-image: url("icons/discord.png"); mask-image: url("icons/discord.png"); }
+.soc-pic-twitch { -webkit-mask-image: url("icons/twitch.png"); mask-image: url("icons/twitch.png"); }
 .soc:hover, .soc:focus-visible { color: var(--bone); border-color: var(--gold); }
 .soc-discord:hover, .soc-discord:focus-visible { color: #98a2ff; }   /* each service's own colour, lightened for the dark ground */
 .soc-twitch:hover, .soc-twitch:focus-visible { color: #bf94ff; }
